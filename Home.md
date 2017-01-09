@@ -105,7 +105,7 @@ Do the same for GCC (if you are going to be doing any C-only code)
 * Tools -> Options -> Build & Run -> Debuggers -> Add -> GDB.
 * Name it something
 * Point it to the new debugger you just installed
-* The Path for `/opt/gcc-arm-none-eabi-5_4-2016q3/bin/arm-none-eabi-gdb**-py**`
+* The Path for `/opt/gcc-arm-none-eabi-5_4-2016q3/bin/arm-none-eabi-gdb-py`
 
 ![Images from Bart Slinger](https://www.bartslinger.com/wp-content/uploads/2015/07/Screenshot-from-2015-07-04-211041.png)
 
