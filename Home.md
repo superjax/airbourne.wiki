@@ -39,6 +39,16 @@ Then, for convenience, I normally create a script to run openocd for me.  Here i
 
 ``` bash
 #!/bin/bash
+
+cd /opt/openocd/0.9.0-201505190955/bin
+./openocd -f interface/stlink-v2.cfg -f target/stm32f1x.cfg
+```
+
+Which, I move to the `/usr/local/bin` directory so I can call it from anywhere
+
+``` bash
+sudo chmod +x start_openocd_f1
+sudo mv start_openocd_f1 /usr/local/bin/.
 ```
 
 ## Install ARM compiler
@@ -119,6 +129,17 @@ Go to the Bare Metal Plugin
 * Qt Version: None
 
 ![From Bart Slinger - Thanks Bart!](https://www.bartslinger.com/wp-content/uploads/2015/07/Screenshot-from-2015-07-04-212152.png)
+
+
+## Test the Debugger
+
+Connect the Debugger to your flight controller.  Here is the pinout for the Flip32 and flip32+
+![flip32 pinout](http://www.dronetrest.com/uploads/db5290/694/14344b7ed01cb324.jpg)
+
+Plug in the debugger and start openocd (you'll need sudo privileges)
+
+`sudo start_openocd_f1`
+
 
 
 
