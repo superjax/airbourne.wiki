@@ -73,7 +73,21 @@ Restart QtCreator
 
 Now, we're going to configure a new "Kit" for ARM development (this allows you to quickly switch back and forth between ARM and normal development)
 
-Tools -> Options -> Build & Run -> Add.  Name the new kit "ARM"
+First, tell QtCreator where to find the compiler
+
+Tools -> Options -> Build & Run -> Compilers -> Add -> GCC -> C++.  Name the new compiler "GCC ARM" (or something) and point the compiler path to where you just installed your fresh GCC.
+`/opt/gcc-arm-none-eabi-5_4-2016q3/bin/arm-none-eabi-g++`
+
+Do the same for GCC (if you are going to be doing any C-only code)
+
+Tools -> Options -> Build & Run -> Compilers -> Add -> GCC -> C.
+`/opt/gcc-arm-none-eabi-5_4-2016q3/bin/arm-none-eabi-gcc`
+
+Then, 
+
+![From bartslinger.com](http://www.bartslinger.com/wp-content/uploads/2015/07/Screenshot-from-2015-07-04-211021.png)
+
+
 
 
 
