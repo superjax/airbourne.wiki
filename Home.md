@@ -1,5 +1,7 @@
 # Using the STLink-V2 Debugger with QtCreator
 
+_**It appears that perhaps this only works with Ubuntu 16.04 because of some issues with gdb-py and the "textinfo" tool in 14.04.**_
+
 first, make sure you are in the `dailout` group
 
 `sudo adduser <user_name> dialout`
@@ -133,6 +135,8 @@ Go to the Bare Metal Plugin
 
 ## Test the Debugger
 
+### Turn on Debugger
+
 Connect the Debugger to your flight controller.  Here is the pinout for the Flip32 and flip32+
 ![flip32 pinout](http://www.dronetrest.com/uploads/db5290/694/14344b7ed01cb324.jpg)
 
@@ -140,6 +144,24 @@ Plug in the debugger and start openocd (you'll need sudo privileges)
 
 `sudo start_openocd_f1`
 
+### Build the Correct Example Code
+
+* Import Existing Project 
+* Open to the root of the airbourne directory
+* Do not add .creator files to the Git repository
+
+### Configure the Build Environment
+
+* Go to the Projects Tab on the left hand side
+* Switch to the ARM Kit we just created
+* Build Settings:
+** Change Build Directory to the example folder (in this case i2csniff) `.../airbourne/examples/f1/i2csniff` (needs full path)
+** Build Steps: `make -j4`
+* Run Settings:
+** Change Run Configuration to hardware debugger
+** Choose the `.elf` file in the `obj` directory (you'll need to build first) `.../airbourne/examples/f1/i2csniff/obj/i2csniff.elf`
+
+You're done!  Just select the Debug tab and debug your project!
 
 
 
