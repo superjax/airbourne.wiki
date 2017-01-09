@@ -155,11 +155,11 @@ Plug in the debugger and start openocd (you'll need sudo privileges)
 * Go to the Projects Tab on the left hand side
 * Switch to the ARM Kit we just created
 * Build Settings:
-** Change Build Directory to the example folder (in this case i2csniff) `.../airbourne/examples/f1/i2csniff` (needs full path)
-** Build Steps: `make -j4`
+    * Change Build Directory to the example folder (in this case i2csniff) `.../airbourne/examples/f1/i2csniff` (needs full path)
+    * Build Steps: `make -j4`
 * Run Settings:
-** Change Run Configuration to hardware debugger
-** Choose the `.elf` file in the `obj` directory (you'll need to build first) `.../airbourne/examples/f1/i2csniff/obj/i2csniff.elf`
+    * Change Run Configuration to hardware debugger
+    * Choose the `.elf` file in the `obj` directory (you'll need to build first) `.../airbourne/examples/f1/i2csniff/obj/i2csniff.elf`
 
 You're done!  Just select the Debug tab and debug your project!
 
