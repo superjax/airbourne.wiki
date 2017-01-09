@@ -65,7 +65,7 @@ sudo apt-get install libpython2.7:i386
 
 Open up the new QtCreator you just installed (make sure it's the new one, and not the version you get from `apt-get`)
 
-Let's first turn on the "Bare Metal Plugin"
+### Turn on the "Bare Metal Plugin"
 
 Help -> About Plugins -> Enable "Bare Metal"
 
@@ -73,7 +73,7 @@ Restart QtCreator
 
 Now, we're going to configure a new "Kit" for ARM development (this allows you to quickly switch back and forth between ARM and normal development)
 
-First, tell QtCreator where to find the compiler
+### Tell QtCreator where to find the compiler (GCC)
 
 Tools -> Options -> Build & Run -> Compilers -> Add -> GCC -> C++.  Name the new compiler "GCC ARM" (or something) and point the compiler path to where you just installed your fresh GCC.
 `/opt/gcc-arm-none-eabi-5_4-2016q3/bin/arm-none-eabi-g++`
@@ -83,11 +83,42 @@ Do the same for GCC (if you are going to be doing any C-only code)
 Tools -> Options -> Build & Run -> Compilers -> Add -> GCC -> C.
 `/opt/gcc-arm-none-eabi-5_4-2016q3/bin/arm-none-eabi-gcc`
 
-Then, 
-
 ![From bartslinger.com](http://www.bartslinger.com/wp-content/uploads/2015/07/Screenshot-from-2015-07-04-211021.png)
 
+### Add the Debugger (GDB)
 
+Tools -> Options -> Build & Run -> Debuggers -> Add -> GDB.
+Name it something
+Point it to the new debugger you just installed
+`/opt/gcc-arm-none-eabi-5_4-2016q3/bin/arm-none-eabi-gdb**-py**`
+
+![Images from Bart Slinger](https://www.bartslinger.com/wp-content/uploads/2015/07/Screenshot-from-2015-07-04-211041.png)
+
+### Configure the STLink-V2 with OpenOCD
+
+Go to the Bare Metal Plugin
+
+Tools -> Options -> Devices -> Bare Metal -> Add -> OpenOCD
+Leave all options at default values and click Apply
+
+Tools -> Options -> Devices -> Devices -> Add -> Bare Metal Device -> Start Wizard
+
+Name: ST-Link V2
+GDB Server Provider: OpenOCD
+
+
+### Build the new Development Kit
+
+Tools -> Options -> Build & Run -> Kits -> Add
+
+Name: ARM
+Device Type: Bare Metal Device
+Device: ST-Link V2
+Compiler: GCC ARM/G++ ARM
+Debugger: ARM GDB
+Qt Version: None
+
+![From Bart Slinger - Thanks Bart!](https://www.bartslinger.com/wp-content/uploads/2015/07/Screenshot-from-2015-07-04-212152.png)
 
 
 
